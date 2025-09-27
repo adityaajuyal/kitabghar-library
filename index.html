@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitabghar - Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo">📚 Kitabghar</h1>
+                <div class="nav-links">
+                    <a href="admin.html" class="admin-link">Admin Login</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h2>Welcome to Kitabghar Library</h2>
+                <p>Request books online and manage your library experience</p>
+            </section>
+
+            <!-- Book Search Section -->
+            <section class="search-section">
+                <h3>Search Books</h3>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search by title, author, or category..." class="search-input">
+                    <button onclick="searchBooks()" class="search-btn">Search</button>
+                </div>
+            </section>
+
+            <!-- Books Display Section -->
+            <section class="books-section">
+                <h3>Available Books</h3>
+                <div id="booksContainer" class="books-grid">
+                    <!-- Books will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- Book Request Form -->
+            <section class="request-section">
+                <h3>Request a Book</h3>
+                <form id="bookRequestForm" class="request-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentName">Full Name *</label>
+                            <input type="text" id="studentName" name="studentName" required>
+                            <span class="error-message" id="nameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentERP">ERP ID *</label>
+                            <input type="text" id="studentERP" name="studentERP" required pattern="[0-9]{5,10}">
+                            <span class="error-message" id="erpError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentPhone">Phone Number *</label>
+                            <input type="tel" id="studentPhone" name="studentPhone" required pattern="[0-9]{10,11}">
+                            <span class="error-message" id="phoneError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentEmail">Email (Optional)</label>
+                            <input type="email" id="studentEmail" name="studentEmail">
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="selectedBook">Select Book *</label>
+                            <select id="selectedBook" name="selectedBook" required>
+                                <option value="">Choose a book...</option>
+                                <!-- Options will be dynamically loaded -->
+                            </select>
+                            <span class="error-message" id="bookError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="issueDate">Issue Date *</label>
+                            <input type="date" id="issueDate" name="issueDate" required readonly>
+                            <span class="error-message" id="issueDateError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="returnDate">Expected Return Date (Optional)</label>
+                        <input type="date" id="returnDate" name="returnDate">
+                        <span class="error-message" id="returnDateError"></span>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Request</button>
+                </form>
+            </section>
+
+            <!-- My Requests Section -->
+            <section class="my-requests-section">
+                <h3>My Requests</h3>
+                <div class="erp-search">
+                    <input type="text" id="erpSearch" placeholder="Enter your ERP ID to view your requests..." class="search-input">
+                    <button onclick="loadMyRequests()" class="search-btn">Load My Requests</button>
+                </div>
+                <div id="myRequestsContainer" class="my-requests-container">
+                    <!-- User's requests will be displayed here -->
+                </div>
+            </section>
+
+            <!-- Success/Error Messages -->
+            <div id="messageContainer" class="message-container"></div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Submitted Successfully!</h3>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon">✅</div>
+                <p id="modalMessage">Your book request has been submitted.</p>
+                <div class="request-details" id="requestDetails">
+                    <!-- Request details will be populated here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal()" class="modal-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Kitabghar Library Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="user.js"></script>
+</body>
+</html>

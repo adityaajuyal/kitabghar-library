@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Kitabghar</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- SheetJS CDN for Excel export functionality -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo">📚 Kitabghar Admin</h1>
+                <div class="nav-links">
+                    <a href="index.html" class="home-link">User Portal</a>
+                    <button id="logoutBtn" class="logout-btn" style="display: none;" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Admin Login Section -->
+            <section id="loginSection" class="login-section">
+                <div class="login-container">
+                    <h2>Admin Login</h2>
+                    <form id="adminLoginForm" class="login-form">
+                        <div class="form-group">
+                            <label for="adminPassword">Admin Password</label>
+                            <input type="password" id="adminPassword" name="adminPassword" required placeholder="Enter admin password">
+                            <span class="error-message" id="loginError"></span>
+                        </div>
+                        <button type="submit" class="submit-btn">Login</button>
+                    </form>
+                    <p class="demo-info">Demo Password: admin123</p>
+                </div>
+            </section>
+
+            <!-- Admin Dashboard - Hidden by default -->
+            <section id="adminDashboard" class="admin-dashboard" style="display: none;">
+                <!-- Dashboard Stats -->
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3>Total Books</h3>
+                        <span id="totalBooks" class="stat-number">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pending Requests</h3>
+                        <span id="pendingRequests" class="stat-number">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Requests</h3>
+                        <span id="totalRequests" class="stat-number">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Approved Today</h3>
+                        <span id="approvedToday" class="stat-number">0</span>
+                    </div>
+                </div>
+
+                <!-- Tabs for different admin functions -->
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="showTab('requests')">📋 Requests</button>
+                    <button class="tab-btn" onclick="showTab('books')">📚 Books</button>
+                </div>
+
+                <!-- Requests Management Tab -->
+                <div id="requestsTab" class="tab-content active">
+                    <div class="section-header">
+                        <h3>Book Requests Management</h3>
+                        <div class="header-actions">
+                            <button onclick="refreshRequests()" class="refresh-btn">🔄 Refresh</button>
+                            <button onclick="exportToExcel()" class="export-btn">📊 Export Excel</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile view: Request cards -->
+                    <div id="requestsCards" class="requests-cards mobile-only">
+                        <!-- Request cards will be dynamically loaded here -->
+                    </div>
+                    
+                    <!-- Desktop view: Table -->
+                    <div class="table-container desktop-only">
+                        <div class="table-wrapper">
+                            <table id="requestsTable" class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>ERP</th>
+                                        <th>Phone</th>
+                                        <th>Book</th>
+                                        <th>Issue Date</th>
+                                        <th>Requested At</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requestsTableBody">
+                                    <!-- Requests will be dynamically loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Books Management Tab -->
+                <div id="booksTab" class="tab-content">
+                    <div class="section-header">
+                        <h3>Books Management</h3>
+                        <button onclick="showAddBookForm()" class="add-btn">➕ Add New Book</button>
+                    </div>
+
+                    <!-- Add Book Form -->
+                    <div id="addBookForm" class="add-book-form" style="display: none;">
+                        <div class="form-header">
+                            <h4>Add New Book</h4>
+                            <button onclick="hideAddBookForm()" class="close-form">✕</button>
+                        </div>
+                        <form id="newBookForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bookTitle">Title *</label>
+                                    <input type="text" id="bookTitle" name="title" required placeholder="Enter book title">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookAuthor">Author *</label>
+                                    <input type="text" id="bookAuthor" name="author" required placeholder="Enter author name">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bookCategory">Category *</label>
+                                    <input type="text" id="bookCategory" name="category" required placeholder="Enter book category">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookCopies">Copies Available *</label>
+                                    <input type="number" id="bookCopies" name="copies" required min="1" value="1" placeholder="Number of copies">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bookISBN">ISBN</label>
+                                    <input type="text" id="bookISBN" name="isbn" placeholder="Enter ISBN (optional)">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookDescription">Description</label>
+                                <textarea id="bookDescription" name="description" rows="3" placeholder="Enter book description (optional)"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="submit-btn">Add Book</button>
+                                <button type="button" onclick="hideAddBookForm()" class="cancel-btn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Mobile view: Book cards -->
+                    <div id="booksCards" class="books-cards mobile-only">
+                        <!-- Book cards will be dynamically loaded here -->
+                    </div>
+
+                    <!-- Desktop view: Books Table -->
+                    <div class="table-container desktop-only">
+                        <div class="table-wrapper">
+                            <table id="booksTable" class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Author</th>
+                                        <th>Category</th>
+                                        <th>Copies</th>
+                                        <th>Available</th>
+                                        <th>ISBN</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="booksTableBody">
+                                    <!-- Books will be dynamically loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Messages -->
+            <div id="adminMessageContainer" class="message-container"></div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Confirm Action</h3>
+                <span class="close-modal" onclick="closeConfirmationModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">Are you sure you want to perform this action?</p>
+                <div id="modalDetails" class="modal-details"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmBtn" onclick="confirmAction()" class="confirm-btn">Confirm</button>
+                <button onclick="closeConfirmationModal()" class="cancel-modal-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Copies Modal -->
+    <div id="editCopiesModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Book Copies</h3>
+                <span class="close-modal" onclick="closeEditCopiesModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="editCopiesInput">Number of Copies:</label>
+                    <input type="number" id="editCopiesInput" min="1" required>
+                </div>
+                <p id="bookEditInfo" class="book-edit-info"></p>
+            </div>
+            <div class="modal-footer">
+                <button onclick="saveBookCopies()" class="submit-btn">Save Changes</button>
+                <button onclick="closeEditCopiesModal()" class="cancel-modal-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Kitabghar Library Management System - Admin Panel</p>
+        </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "category": "Classic Fiction",
+    "isbn": "978-0-06-112008-4",
+    "description": "A gripping tale of racial injustice and childhood innocence in the American South. This Pulitzer Prize-winning novel follows Scout Finch as she learns about morality and justice through her father's defense of a Black man falsely accused of rape.",
+    "available": true
+  },
+  {
+    "id": 2,
+    "title": "1984",
+    "author": "George Orwell",
+    "category": "Dystopian Fiction",
+    "isbn": "978-0-452-28423-4",
+    "description": "A dystopian masterpiece that explores themes of totalitarianism, surveillance, and thought control. Winston Smith's struggle against the oppressive Party and Big Brother remains chillingly relevant in today's digital age.",
+    "available": true
+  },
+  {
+    "id": 3,
+    "title": "The Catcher in the Rye",
+    "author": "J.D. Salinger",
+    "category": "Coming-of-age Fiction",
+    "isbn": "978-0-316-76948-0",
+    "description": "Holden Caulfield's iconic journey through New York City as he grapples with alienation, identity, and the transition from adolescence to adulthood. A controversial yet beloved American classic.",
+    "available": false
+  },
+  {
+    "id": 4,
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "category": "Romance",
+    "isbn": "978-0-14-143951-8",
+    "description": "Elizabeth Bennet's witty and independent spirit clashes with the proud Mr. Darcy in this timeless tale of love, social class, and personal growth in Regency England. Austen's sharp social commentary remains brilliant today.",
+    "available": true
+  },
+  {
+    "id": 5,
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "category": "American Literature",
+    "isbn": "978-0-7432-7356-5",
+    "description": "Set in the Jazz Age, this novel captures the excess and disillusionment of the American Dream through Nick Carraway's observations of the mysterious Jay Gatsby and his obsession with Daisy Buchanan.",
+    "available": true
+  },
+  {
+    "id": 6,
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "category": "Science Fiction",
+    "isbn": "978-0-441-17271-9",
+    "description": "Paul Atreides navigates political intrigue, ecological themes, and mystical powers on the desert planet Arrakis. This epic science fiction masterpiece combines complex world-building with deep philosophical themes about power, religion, and human potential.",
+    "available": true
+  }
+]
